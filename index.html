@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meidän joulukalenteri</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3d0815">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: tender, candlelit, a little playful – a love letter hidden in an advent calendar
+   IDEA: a heart-shaped spruce wreath on a velvet wall; doors are sealed love letters with gold foil
+   PICTURE: the heart wreath with candles and the title written inside it; below, 24 gold-edged doors
+   COLOUR and TYPE: wine-velvet red, spruce green, candle gold, blush; Great Vibes script + Fraunces numbers + Nunito text
+   LAYOUT: centred wreath hero, lock letter or door grid under it, letter-paper modal with a wax seal */
+:root{color-scheme:dark;--bg:#3d0815;--bg2:#1f030a;--wine:#6e1028;--paper:#fdf6f0;--ink:#3a0d17;--gold:#e8b85c;--gold2:#fbe3a1;--blush:#f6c9d1;--soft:#f7e4e7;--muted:#e2b3bd;--pine:#1d4a35}
+html{background:var(--bg2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--soft);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(60% 40% at 50% 12%,#a3203f55,transparent 70%),radial-gradient(130% 90% at 50% 0%,#5a0c20 0%,var(--bg) 50%,var(--bg2) 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 7px)}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(12px,3vw,32px) max(4vw,14px) 64px;position:relative}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.snow circle{fill:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(105vh)}}
+.hero{position:relative;width:min(440px,100%);margin:0 auto 6px;aspect-ratio:1/0.86}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero h1{position:absolute;left:0;right:0;top:27%;margin:0;text-align:center;font-weight:400;color:var(--paper);text-shadow:0 2px 18px #e8b85c66}
+.hero h1 span{display:block;font:400 clamp(40px,11vw,62px)/1 "Great Vibes",cursive;color:var(--gold2)}
+.hero h1 em{display:block;font:500 italic clamp(20px,5vw,28px)/1.2 Fraunces,Georgia,serif;margin-top:4px;letter-spacing:.01em}
+.flame{transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+.sub{text-align:center;margin:0 auto 26px;color:var(--muted);max-width:46ch;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px}
+.letter{position:relative;background:linear-gradient(#fffaf5,#f9ece4);color:var(--ink);border-radius:6px;padding:46px clamp(22px,5vw,40px) 30px;max-width:420px;margin:0 auto;box-shadow:0 24px 60px #000a,inset 0 0 0 1px #e8b85c55,inset 0 0 0 6px #fffaf5,inset 0 0 0 7px #e8b85c88}
+.seal{position:absolute;left:50%;top:0;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c4334f,#8a1229 60%,#5e0a1b);box-shadow:0 4px 10px #0006,inset 0 0 0 4px #ffffff18}
+.seal svg{width:26px;height:26px}
+.letter h2{font:400 34px/1.1 "Great Vibes",cursive;margin:0 0 4px;text-align:center;color:var(--wine)}
+.letter p{margin:0 0 18px;color:#7a4a54;text-align:center}
+label{display:block;font-weight:800;margin-bottom:6px;font-size:14px;color:#7a4a54}
+input{font:800 28px/1 Nunito,sans-serif;letter-spacing:.5em;text-indent:.5em;text-align:center;width:100%;padding:12px;border:0;border-bottom:2px solid #d9a9b3;border-radius:0;background:transparent;color:var(--ink)}
+input:focus-visible{outline:none;border-bottom-color:var(--wine)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:800 16px/1 Nunito,sans-serif;min-height:46px;padding:0 20px;border-radius:99px;border:0;cursor:pointer}
+.primary{background:linear-gradient(#8a1430,#5e0a1d);color:var(--paper);width:100%;margin-top:20px;box-shadow:0 6px 16px #6e102855}
+.primary:disabled{opacity:.6;cursor:wait}
+.err{color:#b3132f;font-weight:700;min-height:1.5em;margin:12px 0 0!important}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:#00000028;border:1px solid #e8b85c33}
+.who{font:500 italic 19px/1.25 Fraunces,Georgia,serif;color:var(--paper)}
+.stats{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.hearts{display:flex;gap:2px;flex-wrap:wrap}
+.hearts i{width:8px;height:8px;border-radius:50%;background:#ffffff25}
+.hearts i.on{background:var(--blush);box-shadow:0 0 6px var(--blush)}
+.ghost{background:transparent;color:var(--soft);border:1.5px solid #e8b85c66;min-height:44px}
+.note{text-align:center;font-family:Fraunces,Georgia,serif;font-style:italic;margin:0 0 22px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.8vw,16px);perspective:1000px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.door{position:relative;aspect-ratio:3/4;border-radius:10px;padding:0;overflow:visible;background:radial-gradient(circle at 50% 45%,#fff3c4,#f1b85a 55%,#b8692c);box-shadow:inset 0 0 18px #7a3a12,0 8px 18px #0007}
+.door .lid{position:absolute;inset:0;border-radius:10px;color:var(--wine);display:grid;place-items:center;align-content:center;gap:2px;transform-origin:left center;transition:transform .9s cubic-bezier(.25,.8,.25,1);backface-visibility:hidden;
+ background:linear-gradient(160deg,#fffaf4,#f6e5dc);box-shadow:inset 0 0 0 3px #fffaf4,inset 0 0 0 4px var(--gold),inset 0 0 0 7px #fffaf4,inset 0 0 0 8px #e8b85c88}
+.door .lid b{font:800 clamp(26px,5vw,40px)/1 Fraunces,Georgia,serif}
+.door .lid svg{width:14px;height:14px;opacity:.8}
+.door.locked .lid{background:linear-gradient(160deg,#f3e3df,#e7d0cb);color:#a8737e}
+.door.locked .lid svg{opacity:.45}
+.door.today .lid{box-shadow:inset 0 0 0 3px #fffaf4,inset 0 0 0 4px var(--gold),inset 0 0 0 7px #fffaf4,inset 0 0 0 8px #e8b85c88,0 0 0 2px var(--gold2),0 0 28px #fbe3a1aa}
+.door.today::after{content:"";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4334f,#7d0f25);box-shadow:0 2px 6px #0007;z-index:2}
+.door.open .lid{transform:rotateY(-108deg)}
+.door .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;color:var(--wine);font:800 11px/1.2 Nunito,sans-serif;text-transform:none}
+.door .in svg{width:42%;filter:drop-shadow(0 0 8px #fff8)}
+.door.done{background:radial-gradient(circle at 50% 45%,#ffe4ea,#f3a3b4 55%,#b5475f)}
+dialog{border:0;padding:0;max-width:min(520px,92vw);width:100%;background:transparent;overflow:visible}
+dialog::backdrop{background:radial-gradient(circle,#3d0815cc,#0d0104ee)}
+.m{position:relative;background:linear-gradient(#fffaf5,#f8ebe2);color:var(--ink);border-radius:6px;padding:52px clamp(22px,5vw,38px) 26px;margin-top:34px;box-shadow:0 30px 80px #000c,inset 0 0 0 6px #fffaf5,inset 0 0 0 7px #e8b85c99}
+.m .d{font:400 44px/1 "Great Vibes",cursive;color:var(--wine);margin:0;text-align:center}
+.m .dw{color:#8a5560;font:500 italic 16px/1.3 Fraunces,Georgia,serif;margin:4px 0 14px;text-align:center}
+.tags{text-align:center}
+.tag{display:inline-block;background:#f9e3b4;color:#6a3f00;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800;margin:0 4px 12px}
+.m .t{font:400 18px/1.7 Nunito,sans-serif;margin:0 0 22px;white-space:pre-line}
+.m .t::first-letter{font:800 2.6em/0.9 Fraunces,Georgia,serif;float:left;margin:4px 8px 0 0;color:var(--wine)}
+.sign{text-align:right;font:400 26px/1 "Great Vibes",cursive;color:var(--wine);margin:-8px 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts button{flex:1 1 160px}
+.ok{background:linear-gradient(#8a1430,#5e0a1d);color:var(--paper)}
+.ok.on{background:linear-gradient(#3b8a58,#245e3b)}
+.jk{background:#f3e2dc;color:var(--ink)}
+.jk.warn{background:var(--gold)}
+.close{background:transparent;color:#8a5560;flex:0 0 auto!important}
+.foot{margin:30px auto 0;color:var(--muted);font-size:14px;max-width:62ch;text-align:center}
+@media(prefers-reduced-motion:reduce){.door .lid{transition:none}.flame,.snow circle{animation:none}}
+</style>
+</head>
+<body>
+<svg class="snow" aria-hidden="true" id="snow"></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hrt" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></defs></svg>
+<div class="wrap">
+  <div class="hero">
+    <svg viewBox="0 0 440 378" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#f6efe6"/><stop offset=".5" stop-color="#fffaf3"/><stop offset="1" stop-color="#e3d6c8"/></linearGradient>
+        <linearGradient id="rib" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c62a4a"/><stop offset="1" stop-color="#7d0f25"/></linearGradient>
+      </defs>
+      <circle cx="220" cy="170" r="200" fill="url(#glow)"/>
+      <path id="wr" d="M220 330 C150 280 52 222 52 140 C52 84 92 46 142 46 C180 46 206 70 220 96 C234 70 260 46 298 46 C348 46 388 84 388 140 C388 222 290 280 220 330Z" fill="none" stroke="#123526" stroke-width="30" stroke-linejoin="round"/>
+      <use href="#wr" stroke="#1d4a35" stroke-width="22" stroke-dasharray="3 5"/>
+      <use href="#wr" stroke="#2f6b4c" stroke-width="14" stroke-dasharray="2 7" stroke-dashoffset="3"/>
+      <use href="#wr" stroke="#e8b85c" stroke-width="1.5" stroke-dasharray="1 13" opacity=".9"/>
+      <g id="berries"></g>
+      <g transform="translate(220 330)">
+        <path d="M0 0 C-30 -26 -58 -10 -46 8 C-36 22 -12 10 0 0Z M0 0 C30 -26 58 -10 46 8 C36 22 12 10 0 0Z" fill="url(#rib)"/>
+        <path d="M-4 2 L-22 44 L-12 40 L-6 50 Z M4 2 L22 44 L12 40 L6 50 Z" fill="#9b1734"/>
+        <circle r="9" fill="#c62a4a"/>
+      </g>
+      <g transform="translate(36 300)"><rect x="-11" y="0" width="22" height="66" rx="3" fill="url(#wax)"/><circle cy="-18" r="34" fill="url(#glow)"/><path class="flame" d="M0 -2 C-8 -12 -6 -22 0 -34 C6 -22 8 -12 0 -2Z" fill="#ffcf6b"/><path class="flame" d="M0 -4 C-3 -10 -3 -16 0 -22 C3 -16 3 -10 0 -4Z" fill="#fff6d8"/></g>
+      <g transform="translate(404 286)"><rect x="-11" y="0" width="22" height="80" rx="3" fill="url(#wax)"/><circle cy="-18" r="34" fill="url(#glow)"/><path class="flame" style="animation-delay:-1.1s" d="M0 -2 C-8 -12 -6 -22 0 -34 C6 -22 8 -12 0 -2Z" fill="#ffcf6b"/><path class="flame" style="animation-delay:-1.1s" d="M0 -4 C-3 -10 -3 -16 0 -22 C3 -16 3 -10 0 -4Z" fill="#fff6d8"/></g>
+    </svg>
+    <h1><span>Meidän</span><em>joulukalenteri</em></h1>
+  </div>
+  <p class="sub">Kaksi kalenteria ja yksi sydän. Kummallakin on oma koodi ja omat salaisuudet, ja jokainen luukku aukeaa vasta omana päivänään.</p>
+  <main id="app"></main>
+</div>
+<script>
+const DATA={"it":150000,"p":[{"s":"6Ax25ncOfATCHZcHUzMyzg==","c":{"iv":"BuuYVccWGwu2dlMy","ct":"ElZzoANI5k17AvBhzaOEB10A5wfd/vvXpTiRmwdkkeHqfQjsmxkntc90aTRm2l00nEMXWRJ5lTJwQluGqtl6xaARmBU="},"d":[{"iv":"QmiliS14/euMnFT0","ct":"Mqz8h1BFYQYIPVjzF/ObxaCpFccezUL7xHGKoo86xZSz5EUL+LTHpXcynTmIki8zk3GjSZSl3LQtAkJ/1ZbiLN8JczO8xvx0ZRHj0+VpCmw87ZHsUOMdRemB7+ugkmKqwQo+m/yBruQW9MOTXL0P0bbWKVf2mVIjg0F+UBWZGMWzWMHd43Fkavr4yjAdxKy9JpPcgEpuyXeiLaxBxshodgp3Ooaw4ruXJz8QD+SbR9aLLmcEmyFLnXE="},{"iv":"zDTp1hjX3zzo57Gv","ct":"u39XTO9R2DcARFp2xIheEDTuqXSVDx/UtT4fDylRSCfevW9iL4Oh4GNI2cbdpXfXLJEAvoJv+fhkt5eDTpQ2foXLsYPSFpQidPL2klGvNZh+sXGjUHM5Cm70mG7iMN15B1OH5+bPt5QDsAyImgztaW9euInUOujB+jouvy2toQmnT8UTpqXi/xBKbRCu7sPyMdsye11DaIcFgPqM3S+E52qVYpcTUZ3m6fCASPGrcLeiIc5HWsTNzYMMfeS2NtsVkg=="},{"iv":"mBc44N7oV9kl4s4P","ct":"SZvpUqlBR8FBk1ip/LfvmhEWOF8a5GDuXYJXJXTWalzSdo1z/Mh6H/eXsKOU0qxSLQOQbUrVsO1nQkKKlvd9sjWQvAu/IfeCxmjc1/Aa6mgBZZpgE7IBcLwRdFFUuMmnCY6ZFIgynmXKiNAq46ysjC5Hd51WP+pfh94kckFF5KNQOtgddP5uv7409LFpJPDCYcla53YCS0Z/D6PihB2U80nK51Kgfni54uP0R8Xe7zUmo9xvmkzMGaV3VZ4ryugzcC7HMn38ehEiasRbP3kWFkpWNsP6tq8dgrmD0KZ/7ciehvV1EhPACFm/VotUehSsZBrqcoXJ8g=="},{"iv":"td5TwSrQjV/DUPrP","ct":"g0Y7OAybQ7I+tZC92CwPyJYy9MRmGDvwONf7Hdnh1Y+d35d65wC25/TF6Ojz4+BE0CkDNXOweA805BZiJnitdxU9+j/g7QkUt5QkUvZZ2X5++aw2y6xAhxy2HAzfxlHyU+j+xTALZ5TF8E9oLin7oTn6OnBG3x+6W8DsFHdhUeHuNEHTZUgRcu5412OEEMrbrd7x"},{"iv":"agtpt7NnUX8KLREy","ct":"HnHC71xNBTLR/Bf2RIxmnTwoSNqMukL9G6Cv0j7sVI4qu2cmvLSTe9UFxHqKF14EFgoVB1EdXNIIM9+AanQLe30IyUISbZ6bDFK26G5L5sOhWHm7eYC9ypoQA4j11b7izQD1MWS++0V1KcJ0cY3X9YZ0d+DDb3hFbc+c775mejEOeX1dgYvi5cxazh1qeWEmB2UFq3uXDtGhfd/zOAnAaJJnz6krR4jvATy+2Yes7Va6FoIngFZO/KiJQA=="},{"iv":"zxeDwGpumPd42yog","ct":"FERV1Q3vJPqrDpZciMZkKY6MDzRnvxAlo7gPNzKtqVZMqHli1dzK3pZczUtDC8uO+dcXt7E8m9VlAQTxsc6rmq5xG0/L9MRKhiQg3eCtWexWMQZI92E6+GWYDUm0l8CNEmxm2aBaQDYXqDsrGexiEGz8DR2hCCRFUg6E5fHvfJwToOFG2FasAA73okouRoaukzogkvwAj23mNzYasRMiDbyjvd5uL0qkRDVkTcVGn2rFSbzMacniNu+2XSXplsiVgktqE+dlUqPFGpZwO0yVSmH42fsWpNouMkWr56hwkLZI3qju0qmN/qjWT+Gx6CG6qV0zO2rq8W/n6VS3B3q7m5b4/EAJPR0kXvrYnd2r/iqug11qgU5Xq0w6auGN+Ma8l0IGHT1lNzKcJSr5TYjVbvg="},{"iv":"XqPVRKjg9B41aDG/","ct":"P7GQ+FoB3Ih34ey7SX1K9bScJJiUX9o055W4EEq1a4Sohz3u7IcNS+PPTVm2oLwmtCpK4P2dvZbBFEMj2UR8zDIboG1ScfKs3co5oD2+V7bedbhJ6RwG9ZxL7Xf1oYFWqg/0hcZqCMPT7CsI7OjfVxQ5X2UV7RkNxCjFxf4Ugyd4+1BIDnOyhIEhgxB3WedIqsgj0hJw6ihUqx004eAK8CV8AX6i2WDN2ayPtmRTYBIzzc9flp+c6JhmHD1v7qUSYv6mrlBEeCBAskdsiw=="},{"iv":"4Pd2HLJbM3Xy1Kfh","ct":"1YeuqlqUWI1dIGTz5mJ1LUSW0rs8P94mxC6sdAN7I6j4v4C2LlYokaAFlOYZc+6uQgnWCw0wjJ8F6HTh5a843C7d3aKV4cukxTfzDxpmltVTpwgPGSEBLSOiuyMBP7+RkgMj+YMFyc+NnaogLjz7NnT5h1jrTTOdfrfUo6ft7QX2V/kHwa9OLQmefLlQeDkLl8utXk6ToSFmVCHFt7NHuc3u3PdNXs46mDkFRHfgnJ1LPmkrTyihVMHcw+4XAhC7N+72hCLU+U63ONrM5ArYx/vAcVk9ldkQ7YAWs8z0uvZ3pg=="},{"iv":"0i9cUaWe2qbSucZb","ct":"knu7ZnfbyT9jCWChyw5Q492RLMV92ZCDpBVuJlSIEnz6SGXqkodz46IblldD+0oLUYOKIsQpnb2Truft4ZQwuHQo+5OiOPVwrYcmofaXw0flMP51FAceNaNuNSvvVl3Wg6Ie9c21XzvKMDc4DRJ8MFXDqux6PFt+ELeqe3Le+dTeW5OrvIFGsX8dJYutBDZgkHI1/GYrhAx9Duc0AA=="},{"iv":"kvu6zRHIfvHnmSRL","ct":"H3P3xW0gQAfEMg2kTtNp6rJNovgvQc2FXnIaIMyL5Wcyf1swWX1bpheTfoHS2FG3a7zP3R6jwtUbGYJJjZM2WVzKUsxfcH5nMM3RBMIr2cH7nQVx1RQRP7AMfYLaMxkd3tDe9+vhpDVgK3yejSiGxeuDU2W7baITj2ZijlxiyJD6nCdZ+TPVWD8qRGoaG87yc0JiBHQOIt0ot4u/3iLe7FD4otGhv1PPVyD0lq997hKBqjFXeTq1nSn+0jQDyFgsvo6ZrcgfN7fwBCwzvUN7lf1MvdClKaeNsw=="},{"iv":"i1uGDWMgF5t1PSoc","ct":"l3oUniASB9m0o8UT0ErwoUps47H4T47wKmLN7CSvyXC2iszsOvQs+01mdHBn55GwZExj6lcaMoENylAqGpVL4vAs3vxGq1aSCtbYstBAECYHJySmTusWkWOI2Hs+RKbHXxsVtM4cniRg8uoZmeDIulG0CBTVmnHl9L8fcZXW7xY5DyPk8jviLAcGRxaH2rE8R/KxfaNHKgMt1Q7RsoQZuedcQtx/VqCN"},{"iv":"KCwy/dcKODAWYAEQ","ct":"V6te4p4wcTOFM4FNQmIBRvnpH4bvfI3gmcaBAXMASM/5rNiKYU2Q5W6413nWIFI8/GG/RLVmGkbNUqAHPwM2CFVcCQY//thQkEpxCqjb62fP2nnx2etBoxBRyr8k7YIsQh75ezwkteboP6dK8XG6M/P0p+V+KzX6qTtGgHz5nPMA2tGwzCXDs/UfjF53NhL8s/xKiFy3KxhmTgYiUbgZsk5B74uQ9YjwtW8ua6Xz0Fktaw=="},{"iv":"t7m/pjmgegff72n+","ct":"B7kRLKDqfFphEbnHpwdO/pgRBSpJMhL3cYaR4vvF8R6/Yogm3LKaTcya2Fjwmyx0HEHP+3d6vq/wZm15NnElog12MJxpkng7+1MBitz7pqP2FyL0bXoJB/VxnGjlqAbDFfV8HP7ATnaGE8ErGA5ivIhBR+gFsvGvRY43rX9GYMeJWxcTNcx6cHmuGZnR2Fd4Buo2CtZgqj/o7QkFijcn9S5pqMpOSsqfZA4OXvVynwOh6MuidoBC/AYHfWda9fLPJBJextyZrWETzEgZ9ptBQkkUy+QnmQpKa92zIbJhLAeOkndsUccMQjbsVKj0FboaDCACmzXTryppq9e9oJtrkt5LRgrNC3DTJVsxb9+eX9ptRpGZWO18BUT1N3HcxB7R5H3fzwxb5P4Hl+ECOHwzRepeaIQ8UazAro1+OLbijMuxxi+RSDoEYKtqOzyeh0BVe42iKqmNMGzGMw2OW2mY3HAUYUrE6xk30onmUIxonrNptzZ16Mu/4A=="},{"iv":"MjhyA0gn8TKGD41l","ct":"Ft3LxFSDQKDUq7f83Rmrm9uqXhfhj0mtt0TLALlPaCFde4k7MhqTO+ft18nZVjuGDK86EwM6IDoNaUFE5g0hixSvu5yU8hHkNl6TX7RRBmdwSRURH8RdnV8zKYlWCj20kaAeiTmH+YRUooxbRR4GLC1af4Z4lA8Mrrt8mg+tuYs1TFju6n0lH6+/KulBPn3XQNbcjHwbFGba5kzJ3ZjyZX6r4FcOh34n52AuK9QPHZzwyIBbBpzJO4k33YIOtCYD3MhS6FmnRLSsqw=="},{"iv":"Nfe+RJ69EaTRjZbA","ct":"o852bE0U0Td2Ac2g48oNw1yYDrnRGvAuU1ncBbQzylz8LiHKcvmInFd2J8wx0HhsPz4FXTKPIYve1tICqUl3n6CSjRD7YBCM/dz49f/3IV3472t9hNFpSFhPj4tWUQVZGD6y+P7Wc36aBJLJ7xUyVd6oLUSpK2v9qXHaprdxpprWfO2VkuYRJP6ljtYQHAhAULjHmXW0IuWsvi0q/c9WnIJK/wuMhNlnUhhu271VxPUki6OOrzOkUoxKAA=="},{"iv":"VPqu5wHGsPa03yjx","ct":"whVpO4gk6i1jF3xHmo45RcpfsBubjKtcmeKamtNr6yLNjd5Q0VlDJvJLoKBEnmtEl6y2dkF4thRwzFfk1m296cWBtqPHyVjSwrb2D6dMXn2/C6ZxaNz3XViiRY1Erf0fCc1GXPfy3XsFJBib7sJ4BQGAf2oIvSjlsrPSdqrdN85yUSw8m22wvDRD5EzcwUY0cJqtmNdia4ovREG9HcfHFVcfWlHAaDMsigEa220Q2u2vqpk="},{"iv":"FP76KB1oAc59w9S6","ct":"pUhRoz1+w/+DwUstku8f/PqC/kEV50xRTiqk2/Cdqf0IWL8O173bRRHn84uMKKcRAQyCKz8vGu2djJ99Bx0Xa/94J2UstgYMcBEw+Ic7Nr0gWH/UTDaqvjkgiy5CTZOzoF26/aCY3hfVuabEkCRj3uGX0rL33mZ7UzjLH5iNNZSZ/OPk0yoheJv0YBfn+wZUfDviKSrz+e3LN42I0BhFixHCf4k93mSnI3Kc2zQSRrnKzNI76guWNGP2qZmHDb8fPpksndNKeHr+"},{"iv":"hgkJXEVVVBRJzyjM","ct":"FgpB+adnwY1WZeBOs9ZUaiiQuoQybPUsmfz+BfODSnfCFPrSSZmc7j15JnauW9HTXdisbwL9ECpOGe11IwbJ+FI6TcAF/PRruCPEgD85NrlDkyAVC+iYYfJ6G9EGfHsUPgXcMdwRejKsCXa/yOJwTZ6omcrJjZ4h2BCvqpQbMsT5ldxUR34XgfZqwDIfqGsDrqLV44jt6hKRSIxV5cQWuwnuaz+uxJEI9cDEJAKEmGkgTSa6W6PVVlB+gaq/pHBWindJUxv5KkuCVtE="},{"iv":"UrgSBvjpWLMntDcC","ct":"piavmgOPhpQKvRuGpFQFz7rN0Vas9A22B+x0UtKjDzJkIO8YOukLt/gnpf8VAc/PUt1XqExmakaaKDvKG7s3snsuFYDScbVI8nnBiat3DEQbta/Fu1hx8W94msAZjG2/rJ+IoGkFme+A5wpHgjhO7qUslEbkfXGDU/v3405kQA+2AMFyZDtVPW+qTul+4Z+p2cxOB/sLgSzCNrsLw0LAi3Z5vw=="},{"iv":"BLFiRJu+MWOuMMkn","ct":"lUU6dsrFFsuicgqAaB52BUZX/rJ6Oexw14q69RNGOPAV5LEsPIg2PYMzSNSjtW8gwJ6ZbOMIKOZU0tfp+jNXUa9P7BWekZeGL4u5jfzaTkeytrba47BipkCanftL/ilyg5Dj+Ngcxg4TF00CsIfK9C4y7dUYh04sbcxFi1jTMuQCNAQxWLYphcais3GEXqh1+S5N1BeStJdRES0QbiABCQ4yQdom5c3Bthvywvg9QkLtQptHVZnAVfr7/DK7RRQUuUp9MkFAakLoVYpFGPAA8wBvUyOMvpwod+uctOxGq1fJogPWk4LYWUKA/+QlgSlBSa7buxjPX8TvFb/GpM79UtJOnyRVRGsim755t2ielP1A+2sf9bVIGZcVXs9uT5UQdJeMJoAMdgpbYPspNQo="},{"iv":"2ixdTPUe+SWJtHOO","ct":"1/n1hF+DSqQtgKvRhAkItXQshsdna6wz9KEvDo5QWc4RchRPeQeytCEfz+y+iRX0fum7NOr1sZ78H/X3eli7dzKYz3CQ5wE1DOqop0byODVTGcaAWOIMGGDQ+HRanyYc45QuQRbP6NldqNofrgseSXQ/jiDpAvXS7+FPHu7AWUoqvwKTmydHH4sbNI06GU97oFZFG4+G5HHRz4Ic0mZHoif1fHJZEcdPzt1TOfDufRQKXy4mwRI24j2XJEsPJgJvSGE6DqaEaYMJqu5uoeOdwXLBg7XbvH+w"},{"iv":"r3bb6zBlwaTDMuIS","ct":"THahKMr/GYQqytXQs+F1I2IWwKuPmKKKXx35/b46KJhSYpPG3dhwvZPb95Ytvbg2e7Hq5fsE5XbrZVNROBnICRr1mf9972UStO8wVHQYJFFWxR2RSFD5FfzzvQFPkk7HqUoRsxAOHWBErnrFZ/OSagRHgYV0PdT1yES/MLebNbfPTKU9DzU0hI/I/uToRWJR1yEraDVLJzYzY+OIdWCYrby0AhEck3w+h7S0Ia8NYKTs2C/I4Cr/7hHp5keA/Z2Lt2NpOY1pqoW2"},{"iv":"oGgHfQKAey/OL7fU","ct":"REIGbN8NrGS2tdrZzbWF/kx/9iPA+5rzXU8Y2mb2UvlTPrKVxdNCnVI9iHl7dedK6ALYTYg7CaAxkcOo52tObj3kSc1jwehiqb9zQShvxPPItkoyzJI5NlD8wwMuIpt7oiZfK+2CrF/el8z4ltfMJQFKJfkh+VS2kTYw//6Fw1aACEGwwGuRmiXApnTpKZ5VNwhj5UBRXJrPK/qMRxxMtTfjVTEsYaBdqIHvj2tYAm7ctq0tQ51swU0gW5V+h2beEN3G2xMQLUZX5i3J/rwcaTYavj37uMH42JXXvIa/vT8UrdB7MyLV7rVX17sf3BcH/c9/pdA="},{"iv":"7um5wAbAEW2Byt37","ct":"HYxC6oub2wuyqIruLGt9Me4rJvT8gJOc2Xn1gnKPPPmrYElGhQY61fIMlxImMrKrrmMstLPTyZQWLC3Cwp2ZmkjRRXwv+BYWIsERFjc/2kZwe7Je6t1VkCuGe1PGhTgJDppeqpEv2HUkicp05xuxWS7Dpm8ZoMA8rN3zfJkprLjFyQlqsOFqfLCt+JvmYPOVYjuhDr+GgtjnEEJFU7OgOuXKn7ewqbinW/Qvdhi4O8Hkpf0HzVD+E9UoPzN+NHFMC6JMwfILzPWOMFJt+FKXfgxf+ZxU2PrUrlNxhy3q1OHxhaLvTjuarLeKNX55VraUqdvDkZ4BgnS7+dit5XZv+lc4b7IDLAKNMd/VaB/20JkG9H/HXwGVXajHyqG+fVOq8zriNTpqwf+rBuxrQmXjWj0HT7sFYhjeRSGNTpbARFgJFVgaDShDJwChlcOquCzVkrgpHELdoYcw2KQI"}],"j":[{"iv":"tYdaEQlEq9z3e351","ct":"slMos0ai5tjG6tkU6P7miTw5n8jQsrXRPhKOcr6qoZDBDN0ZYsWiWMfcURtlKrLGHFl0L3xHvT/DP1QXMn/6Ah9EOhk0Q9gHhLqsKnR5UAvs1pzVqeQOPJWLWg4GoeJax9mWA+k/oAr3PUWc0D8="},{"iv":"++QAVUYLpicVOJoh","ct":"LMt2uPgGMqh/WAkWkQ5lDpaB+JnE1h4+BV7GBjDbsul7apCpsE7Meun2Snj5lIjTud7qwH8y1BSBbws31C8O8XH4XKk31HGJN+ytXL3I2fRNLht2jLuXvLnscN07ViEiJ2PADteBM92eGdHt6AzskprFzIzx11zH55IuZynVHJ7AHj4lZ7jU2vYw"},{"iv":"m19LgAEYtDlDI+DM","ct":"yScogjYnaMUaPhpa7WIMhu8BkCpqR5nGB6szt0YmT8ErZ3ObekbNHCkVhZLjaC2hvnDiHxcv73LKdfKbvdvtaWWHFtx7M9i1ZynM6qQNZTzqCZfQNWFJHjFobsF22yxypy5Dc+laU81EKuL5ctjT"},{"iv":"OOWdxCuUSvJNPDU8","ct":"HSGZEcnZKecQJMCjTL9M6kE+kJ6HXX/41j9Q/7OKkCNu0BhZJ7qWYScvxjfCtHijbYnCprrvLNu6LliCXfKg/I+nm/PykuVpdsKZCJQeg9jg6zEL+2DrvIdFVUKU0gEt7h77Yy3OJg=="}]},{"s":"5kZznZSlnFu3emYm1nx5hw==","c":{"iv":"tJ0CSfogYTobzcVF","ct":"BFRNVJtmjlOSt/nd+XQOFmPtrt34BCGLmfDzjjjsN6dw8Jf+AvUCsnNlu83PG6wW7vkPLvIHbINZ5Un08XS5UXtM8W/N"},"d":[{"iv":"d8X7cZ4/xT4YVeKF","ct":"XCWgiKg7g+DTijNByZBg4qFMPqEE5pnB+MTKx7nb3QejuU1SYXvlgaNpq8swX/MOKINIlNTC2WfzBszsjGvF3TfzG4gRhdC/VNKdaZ3C5TmDW8DxjoWYbxPvJfkWMb+bGTREaTw/UjNwUGwn2zkRpZ19IMCE62BMgy36GfwCFHgjCqwXfuBSdTJv8tX9tPxgicn0AJGHVNRwRHCyMVoXINYHft8oHljVHUIDz+5QRlPsR8e/chKN2fqkIrJPxWzfHSIlC3A7xCSmzFuxCN9vERDmme+XF7U+yMDNy+A="},{"iv":"ZCWQdGcgtnSVd2xP","ct":"BBmi1pEg2N2Q9WkNhy/79rh1kWiLHOvX90ttaAA/ST36pwswkS0SyF9CfWg4Y2jMd9Y9O+yAgJjZdmMs2fAtNeHRw1FcOo5SXNLiC2PYTRkVPQ+l2QO0C6j0ICO2uLWP1AmHT+z+UwDOcaI+ImFMOegKTqe4lVN8jxQyLmsxhwZ9QlFcXb6IPUCGxPwUDzWAiWutt7utMbej7DnSjUHkgmlC/qyi9rKWp7oc3/zWxO6ywEOkVxyDmGnH7Q1onvBt"},{"iv":"8EHiVyVPakrGQSvR","ct":"IpPzKEedeBkXXMNGmp7c3Lc4ZPnw07sMSOVdtWD10oOjjeaYf6N27o+XSoyVh1h1YNU4asCdsLP8+FOC/141zObbBuFF8fHbh1wjCtazD1pIXowccIxOt0O0oPaqVba5XYtRbtMQQcqns5oUf4SGPmAOCp1c/1/wzuFm63jL78Ic/D2HOn+aQtgN2iKw6hCf9XNpasV6oMlKrUiOq3gGofDqlPoWV6lbzxQcR0FRq1ZaGTz9T7bN9I34JAIze2ahFwF3ScyT26hYlVvOAy18eLdDcnTIdPH2mOQasupN9ASIWO7Y8zFje9v/LYJtuPcXsRGu707eTh55OdQ85QlYctNRCiDpG1wVz67dsLBh8ubMFY1dG4RV"},{"iv":"ZWJhLr6OczKbJCjb","ct":"QZkmMBgHzytnZVfm9aUtho+m6WZatcUEluqyvFEpkxPMcGSYM3dXSSraYJlm5psshrSIY5VVmspDiUmoiu7Gf3Jk3bJtbNBroaKgkdBGqQX1B7puozW7uJTKr8BYoMamTJQock6HIJWZSrVTP6032ZpYgR1Mbto9aSy2SugCYH7PlhM9m1KooHrK1o3Bfz7YpA+7M7NhF+kK8ajFlvnY2czDzqD3Th8ZmR7A716RbAwnBCUT1Ms6fWzDPEtYl4wjIqvg5BtFiKfoVuw+bW41LqXHw3hR2gkMOQ9PCEGxmNX7Iiv1ewsO4HKCAB4="},{"iv":"ZzE4EU6DxTSPW1p5","ct":"lMPU2e0fbs3zQAGiU0F5C7To40UXH7xDSmNGtOmp8kFXlWYk6ONIWetSxChDABgO9D02Iqt3RPLOkIjNxuxGa9f/4CsnQu/Ab521iHzcz2SiEZuBb9zVM3PWqINCmX9T0C72HFw0VIZplEPqL8n8sgRusywk4YesjnyGKJHCVk0epeZ4xhu4fIDac8iohQr2lGr6He1JY/8KNRrsKGJ07PMW+ETreB7UB/xiQKrETJFKnq7CTICyfItJVnrhYZ5wBoU="},{"iv":"DrnCXEmqLRZuiFyN","ct":"CF+9KTtNqZQCEs3CI6dSDls+Z2cD2lztNNGvMFUH8F3C6eGR6sORjKq6YKbSufNC45vg6RSNEpPwzyqmd6P3koYATwzm+9Kik1auWARtZEcsV4DGFGTwSKTpS4x1UnNLxvGw+3C41AK7YzUEwtSxoNh0dM3o5AYkd3gS8TNMp1ccj/5vm9d7Q80BhdpDe/b6QBkAsZlz7qD3W+wJRftTr05aEGxqfEbBper+gp7VtDeyBJYMibxKWivEpdIe/E4vZ2NsuItUgln/ML6wezYtTpdRViH+Fv2P/PlT9AEha8wgGGdtKdp6Ej3D/ys3aRosfgp7gFl7Q6iGJQ8aNFJRpSic3YA3sfSGo+SHde0JfTZpS48VquxxPZRiOwIPhlCPR2DqdEcfmpR+hVpfTh/VEgY="},{"iv":"y0TWSK0Qf0KJp9F7","ct":"t5TB79PCU5MwYeQcUbBddS/ZAM/ClVNvX/04yL685KNSlWS9fSEewOEFHqHZZzSmSIikt8pVSBusnYOLxsVHdAuaAVie1/klPShnV0JpSgAUhD47x0byRsofgUsQrTOjV4XT7pvrMPPDHOA/Jo1vVfo+vzHqKBJqBfhyYjALolbfpdn572t3mStcopfgtXA+0nIY1dQrE5Ya3qqS1YMJGBL1YjsCBJPdEjA9cqPM/p0s+RBgVt7dRd1sIs/VT8j044Sw1+Kp0w=="},{"iv":"qOYpaMLlpfFnnO7W","ct":"1/0blCHq3slgDR+ag3s5pZPsfW2Q8HOKGBLyVSZUxYjwvcu51rjiJO6GsM2TFI8K2v8BaTH2qdFRW2hfBkbGhF8k8EJ7ihDtSQ+iho1jWC6L3JPk4XJxXnU69ZNPiwWym4xDAMsTZ2eQlJnzl/bfhkwxbdVIOfsYzmeUYr2px9blRXyTK10CR9dEmaxSthJGh+ZBKpwpAohYr9uXjzL0rRrGj3pxHmRzoNuxm+akn8ZJePMs57pwrPKsyRVil3+4mSBN5Q=="},{"iv":"heUZq1idqTksu5gd","ct":"8xxG8TfqZzaRHe1fy0I2JRKY9BOy7XfyV/5vk9qmQaeWHiC4B2/Nf/yeZ/0loJe6frBhAFM8dSeCWcHDpNMFQKbFji37584ZfQXkYWVzV0yol/7tlellOVUaL/ZonsNAmyjqUUt99kYwhK+sA0sqb/GyhZNaVEZtAyPvsbMpDOHqZMuQtOfWOjswDbeK7VgBwbH04W5UmPDQu3l4cj+r7tAmE+QQyrAoo6IbWGU4rq692V4+wxsbWaPRNbj2aykxpJCU3Iuw0nGHfKYQ3wnRPhLu1d8jDS5mmJGMK4fgkv+S"},{"iv":"WJAe+FimviQkxIJ5","ct":"Wqq8peQ0xLI4QH80WeJ8WCy9oxEbPdzcHuVqGcH3vh6u7D1xFOvZcfD189Hi2G7hlqjK8dbsRONb0+2HFCCV4uVX09rDq30QVB+BdtmyaCtSlM5Q6qeN5I0UDJdEM3HRB64gaZsEVOdbeUHLqGUEs/Wzn0B7k+GZzT7+i/BDn0p6njLBsakxk5Jk5WofD08TkIlXPlTsVb09xm5+ySuYIwOWGY5dLNCFdK+UMQ13Edi0ZgpNExHFkg1GsMG+ltmjCukD4ZaPcC5qFVuAi3YasIz3O76JjyB0q7d8lPIVoOo1Vvz0arJFQ5JMjs1WGKZkbp0prbHUE+Iu3nHXBBxshqcP5UNk"},{"iv":"iRcbDx5g0kbgk6Aa","ct":"1Y83Gs72wnWurv42XGV7EdgI1k6haG/Mm0H0clQPRyCyWQy3/Ag74uwxQrZ6yPDmFWxClWgA9ylBiBfD6FX/Q+Ic56TBTMozIUSdjJTPeCMu+fKfUHMkR1Gql/Z0sWJJY74+3i7TpBF55K7g6XBIXz2ScqGdkbDei5+ds+mf0QzEVQFb8iteq7OET88PCtM7I5vkC5ASMEGKFb5UhQ2nAUCgKCPWLI1xYwRb2Sx8kYpIAMFNxJYvULPwGfzGN7mXpeSU0i9Ouip9"},{"iv":"MuyHvbGmzIWszSya","ct":"OTY/MghiIDl2kOJR3YwLqEYOxDR0ZoCphbF+nLYUwUGnWYtS7xh1Uu7hcoRm4NJi4etKhdb8u8dLSnRPqjBBCZ+ZikXZhKgYLfEFqCP2yS7Bbt0dLDuI+jVQ0NFgMDG4n/hnTrrDf3e42tdWPmRl9pPqlhfxXXctigGZcm9JI9R37U75CvmUsJPnzIzim8KIJ4uxG1xgCum+jJf/1OKIW+SustpJoUnSDCy5uVllXPoaN5MvNaJMYwGpJmrurq1tDlqOEB89HsDvY/+IBHQofx5xDNe+nxOA"},{"iv":"Wdpilqy5fZ8WEIT+","ct":"PAXIC18CfNcKy/1YpgjUvxtdoJ8v+o04w1HpV+fP7o6DxkfdcMnqi+EuJ8eA68NM0mg+0S/PBHPB3R0ek86P575kA5kOypZexIOEz7ZKqF4wdCIZv9ertL12x5kijrqDs6bL+LtGnRp5A9Mq7KQLUT3rvqBoFS4L+6OHlpMZPg+0XBstsl3pWap6oAVbQZc8Jv1G0yoSZrZ7BElySybupgeUBZBBGm+7TJ/+GWzhAh4nH/1za7H5RAgygzUOQro7s8RXyDETvSA9T3wWwB63JhJ8HS7/O2sQ6IzGrW3vPUTHx6SJOT8FkaL02bqALowS1NRgzVSQIp0UbYXaQpNnM40X2QHvtB2SUb2bVxnYqW2cN9qdoKLTkfH4dNWhArhGWiraBGS5n8ybm2yhFfKyDzNLDFNEBiSNv4hoBJTXQk+DMpc7s+6w8LqAVY32jb/2HUNKemjnEYvAKbON6yzNYmX3BK4HNgbdqivfuBVXWyGrMhf55POX/A=="},{"iv":"F+mp2VeiMgAduMsO","ct":"JQbwy9CIN++3eXdgWo/DWdkW50anzXEzXezDxkxIXHF5TEzV9o6YpfCJgPnvXdNpOUlonoRnoLWajrjgS4wcBuXQuJ8WaoLLJCQjWUr5v9arsHZcpsg12nMmsEzAHJdo4GSr0BtPlFAYwI2w7LTT7zYFbC+fF6Cj0P6YzIAXwVx1+GSq1PYp0jjsLm7bDUEz6tIwvRng+Y8Y+fIMrMBfl8ugsH2AaxKTcVt5fmy9g+00R8b0cbqeotpXMFDHcPAQNrg32Vkb1s1djKhozWU="},{"iv":"Wq4arm5hA56s8XT4","ct":"yqYDA6BHjrA52l6R6qxG9l1ZK4ODqm2Qg/x2VKk2ZqpybLfD7hhHI/cUN1/hymQ/zyUkzdWtXYrqWDaGNiaP8h1CBGGTLWkzE8PTWE2Tw1oXm9rt0jq3Cbb5bVXdMRV5HskR6z7RVWNxjbHFc+/bRNobnWuZDXeMX3VqFilAPUYx5/snWlA+eCVUTq2nYKrY7VPrpwkmbe324V6lED3WqIocL+6uNImk0RkDDz94VspkZEMDvRI+AByo2eCaimmHR4Lpd4+HcTJfp9z6nLcWZxf0mWDVou0TH3ytEtfn7yq23aTzJvtt2X55daq6fA=="},{"iv":"VMzhKS5LHcjh+ReN","ct":"+bJqrl3tDXYXkiRk++rj2RTPPM4453x0QBoMBACl1sOQtTHxB9V2x7TlqNpT9v4AF9hdBbfTur6UR2yzUWSW1AKzMT18eS5wnrIkavKbH+tILICFWAAfAtyvRSFmntwUiO3vTqL8xX3jxuM+C2j1xMV/lswVX7NOAo48XGKXlV69++xiW6pLRPWyd3HtMbKP8gYN8UCFMYIw/0HU3aCmQVjmiGTIkaZkPGKghu0PPY5IfwlHFxBDQfju7bDZR5OK"},{"iv":"JRGb1P51+vsAylC4","ct":"2+s3zQYIursuca+cfS2NcXbaaFu2cMzppJCmpiEt72FiBHPdiPQsz8C3rVMFv4boWrzlIzfgSJcbwNbSv4g1wbWYah4mmv/hMAoDhwn5/MVhzcRS4BU9+Ude1pilTpatqjTGdJfVGIcMBvHVoPkb+88ySHD5H3PCAuqNtD+4Prl52r4xe8MBNhFzQxaqfSLK9PFkvCcJtOsGCN/IEJddR6hwyEEqPoy5dCYI7x1a2GV0T1ERZJBoKVayFbUYGPY0vU/JNFMNHgs7BAhff8K0AobvNJzEAgFeDHtbKORcUwFViWYeBM6Z7LBJ++Hj+L1/Kugr8DLL/FrzyL4TlgxXP3ux5bLWxH6jpTIv8JXzjfyKelQW9QIsvKqSpscgUpUs5yf7zmMob+XLYkFbvAIOwvS1UG7DXWlUW0p+BXM="},{"iv":"v5QwPTt8QvEIaKwe","ct":"7NsMMPLUIeXZo6nZxHVBsxGJ91wl9AEbV6z1IlohVRjMPxjYSOBhjZk4gpd1mp9qMc4ZcypeqL9TQnA0ePpEZb+I+TeqA45BoonzmC6sdhmiAK1okr4Z9IOC/khCkqyOv/3p7kprfOLPaZV7RpFHVZGb3hft+5vdSgPOp2Hl7yoOWAYPtTlWoTCe+u5DUdihvmBIW26pZH62R/oU/u2T+V60Dw6JR1o1M441S8KBuJrEeloDDm3E5bkhT3OV"},{"iv":"CL+FeLUEsI2+uoFO","ct":"Z/4WQVhgFaRq/4wjabyzMW4WRmk2Vgz+rwFuwf+KOSAKFnOe/p/aJGJTy1c3HnXhyGh9ZzERZhKYF6AQy5h5F3llqMt68RRlXppysXzy3iBB2iO1r/EhoLwR3OZLi/CcYTrXCpUWpBIHhKW4a6ULG63JsUbHWwb7/pnyle0b9xpJtbpTqjfKmPdMTKcIEtq7F3iHBZJFJ9PIGLCzTMp7a6I6QvxwXHEbDKFKf0yUiD/bWJL30ecLnAnk2qf806L3V56oDY4VuXNgEg7qRDVgiQ=="},{"iv":"lp+OALjAR+ocWfZh","ct":"elxW6I9FYhhJiJdIfRLSISlGYcXaZ8SRTy18zBlS3GrwRJN1zZsEKXGYnChVWOxYtzW1qUYAVKi+6uebQDOp399QzOy/+vOE1b1mi1W1d/7vhDg6jInZN53pGynWijiR6wO9xMiOBAjERjlIUP+2r51kzG9ZbbO/DFPpgdfK8FE1bxwCHNG8tkx3Z3rbf997pQElj2TZXM+QpwQGshjH/E9rAuZq0jHMnnC8F8bvUUtvTdXseUb1XUJjKSmSUIqMa9W69sv3pnKyAmNeAZCFhGMQzQkL09eMbu4fJ7gxuIaSMabNKbxFHWWzdW8k7/UbQY2svnJPvUi1jx/YgdWbITV0JQc03XPswVezOF5KCsZnfAO2zE+8Whktnlj+PzJK0WbdnBi3hiRieYpFLaw="},{"iv":"gQomddrYoYnvardS","ct":"H24FyhiOXQoIj3OatixWbvfYbxGR6biei9M7MdRt47eqU+PL5WWajFQb4VCme87iVT6/SrEAC3ZmYjWGvjBYSbK2SbeJYJIQ5FFV95EzIaH5ylPULROR5Z/vuvuspL4pK+Af5/uWApULqCOhtxLeb2cYxl3GnVBUO+DEjvE9+7arC/lyBitbKRQWL3Qtsl/LyN1dAQxYZu/OnL9/VWnmfcqnyo7yEGzJyWozqxYikplDNNOCO+lJekfoGxL9iJDLlgic6amLUPtXmLS9KlrTKWl/uzS3TwusZ3dY6FhQoNahew=="},{"iv":"60x78/Eo9qMHYMxM","ct":"fLjQNt8IjrtDUwLp2yo17IoUlXWtpX4u5wra2iMDc+lXg8ojvJPRnxhGTMAKHxmrKZ0TmxAPdGpqw7likjUfN7/3IqWhYdVGpMGLv/tor58+gXvlNPKStQIu8dsQljN8z4rZtODTlF3AP8fofh4tgWEaZUtVWyPmvEsLjMbdWoGN/PQEHBe/MdiT6Nt2g96Bof77r9nxZLyZ/lspJoxHnU0Akk97f4FjqStlfj+V+uYvh1A="},{"iv":"FsVNFAw3km6CfPwH","ct":"WnSEw0BrJj3WLjDHbn7Qiyzf78IqsdZeBp+X0Rm8k9N5ttMEcwuQdlnPB0yFeCRMLMCKqcSb88fr3sIN6iNkyNVdcXuSa9UHMVSQCdls67s2l6gmNzrvNdZczwY6INzqbfRM1N0Wm1LWY3O6c2SNkt4i30o5IDStyN5D3XzbMyrnbkewuv3S9GHxs8sgyJerA0k/ff1fCOWsW1dMJPSDbmkFcEwujqZiKhXd8YE8sD/uBsDZANw0D3JK9p4wekgKhNnQPg=="},{"iv":"YbRX+04APemlA+Mf","ct":"KEpZpqWLcOoeaPg2HikTNeKotbIeyVWmUQ0Z2cFp99cReujIVex4NrVslQNyMylHj9exgnazqSwC1J0nsGD99xCbJBK6dtdT+l/jb6vCDyowpilprPlzsgSdeFrvOBGjTVvFR9H4rP9XZ67EGCIs26IF3e112CgUHhk+FPKUnsNRxHOakuRuY1GiX3eB54caOUF9d+6bw/WVYlb7mW3N3wJTCYj0OUiZfxO062ckq+V00XEBsBbO7QjyqmzDhWj2SETTVLqhhaqg+eiZLihSe5zA8U0ixX/Q6S/qJg+L68EfOGm5ravj7+xef1hxiee0+FvAc3a5Vju218NUoUaEiBmDMYrekGPVpf2qa8yqO14Fq/6wNn00ANRbd0jhO+nyT5z47VALjx+c38tm6KzNs3TqowMNA4gp00zh5bqpiLXy3qfxJeZX9U7Gtd8qLMe1qTvR7yFWO0pGiExM"}],"j":[{"iv":"UhFjmqG0Dffsa7bF","ct":"C9kiCyd6INP8gbwzi5TRxDkcc5ND6YOblANS4irFdsx57YOcQfy2M5Bw1P2Dh2yJSRmbIAbrwQhgrvlpWcf4qWIdto4PQzUHUj7muQsvu4v4xcAsL8vKOiXa1jTWSjXVjHqMlHJTvd5gc6NScCt/QRtbMFPqdYITIBMn/m2c1ROu8cpJpRCGTnM="},{"iv":"FJ+Fy23ipYzn39gr","ct":"jo6FnGmUY/uFDyJjauGD9qscou9zvq+upbGOnjpc40zXrzmStEKdRHC/PYYdmlHhjBxEkcQ9Cbcu3vJLfcGvde0vbD4IIgEQvbVZMSskYnVW5V1sLbacmmIQzSO9XBDrVJXQqBojlD+BbsHq8y/KUHBfE1La8tKovwGj5OGXufDcSmZWrxOkTNw="},{"iv":"O/ZwVxqbJAyJTGzZ","ct":"P8r3pqrYe0OQ8qJIBFT5kbQZZgVpS6SRfRH3A3ZVNf8EgisFGoc1YyuGParTKlP24pqMhcho3yTOmtIG/PjEcEK2jSqOtw6T4L1xrWsTlN4O13GJSsmcNHrSGGbmQsvJxBz9+olo3xIGXWeCDL+tMUf4FEGeE0MtmIySC1jh"},{"iv":"J2U6hpv3cs4qSkc6","ct":"RbHJ736SesCh8tsix/7qE+hbNApbIS/NeGYuxeVRkJYdvdOnYt6+cX14paWzTHHwWqjXX99ffSjhCIYROJRwQENrXAZP/P/PwJioONkUbz2tLUsIIlA6sWZaX3UyEN4eOU0rznMwYpZgEMX++b7mEFyed/HyDJ/SaLNT+UsaknqR+SS8gYc="}]}]};
+{
+const app=document.getElementById('app');
+const WD=['sunnuntai','maanantai','tiistai','keskiviikko','torstai','perjantai','lauantai'];
+const ORDER=[14,3,21,8,17,1,11,24,6,19,2,13,9,22,5,16,10,4,20,12,7,23,15,18];
+const HEART='<svg viewBox="0 0 24 24"><use href="#hrt" fill="currentColor"/></svg>';
+const SEAL='<span class="seal"><svg viewBox="0 0 24 24"><use href="#hrt" fill="#f6c9d1"/></svg></span>';
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let S=null;
+const week=d=>d<=6?0:d<=13?1:d<=20?2:3;
+const isOpen=d=>new Date(2026,11,d)<=new Date();
+const todayNum=()=>{const n=new Date();return n.getFullYear()===2026&&n.getMonth()===11?n.getDate():0};
+async function derive(pin,p){const base=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(p.s),iterations:DATA.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function dec(key,o){const b=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct));return JSON.parse(td.decode(b))}
+async function unlock(pin){for(const p of DATA.p){try{const key=await derive(pin,p);const c=await dec(key,p.c);return{key,p,label:c.label,id:p.s.slice(0,8)}}catch(e){}}return null}
+const st=()=>ls.get('jk26-'+S.id,{done:[],jok:{}});
+const save=v=>ls.set('jk26-'+S.id,v);
+
+function lockView(msg){
+  app.innerHTML=`<form class="letter" id="lf">${SEAL}<h2>Kenelle tämä kirje kuuluu?</h2><p>Syötä oma nelinumeroinen koodisi. Se avaa vain sinun kalenterisi.</p><label for="pin">Koodi</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required><button class="primary" id="go">Avaa kalenteri</button><p class="err" id="err" role="alert"></p></form>`;
+  const f=document.getElementById('lf'),pin=document.getElementById('pin'),err=document.getElementById('err'),go=document.getElementById('go');
+  if(msg)err.textContent=msg;
+  f.addEventListener('submit',async e=>{e.preventDefault();go.disabled=true;go.textContent='Avataan…';err.textContent='';
+    const r=await unlock(pin.value.trim());
+    if(r){S=r;ls.set('jk26-pin',pin.value.trim());calView()}else{go.disabled=false;go.textContent='Avaa kalenteri';err.textContent='Koodi ei kelpaa. Kokeile uudelleen.';pin.select()}});
+  pin.focus();
+}
+
+function calView(){
+  const s=st(),t=todayNum(),now=new Date();
+  const before=now<new Date(2026,11,1);
+  const days=before?Math.ceil((new Date(2026,11,1)-now)/864e5):0;
+  const jUsed=Object.keys(s.jok).length;
+  app.innerHTML=`<div class="bar"><div><div class="who"></div><div class="stats"><span class="hearts">${Array.from({length:24},(_,i)=>`<i class="${i<s.done.length?'on':''}"></i>`).join('')}</span><span>${s.done.length}/24 tehty · jokerit ${jUsed}/4</span></div></div><button class="ghost" id="out">Lukitse</button></div>
+  ${before?`<p class="note">Ensimmäinen luukku aukeaa tiistaina 1.12. Vielä ${days} ${days===1?'yö':'yötä'} odotusta.</p>`:''}
+  <div class="grid">${ORDER.map(d=>{const o=isOpen(d),dn=s.done.includes(d);return `<button class="door ${o?'':'locked'} ${d===t&&!dn?'today':''} ${dn?'done open':''}" data-d="${d}" aria-label="Luukku ${d}${o?'':', lukossa'}${dn?', tehty':''}"><span class="in">${dn?HEART+'tehty':''}</span><span class="lid"><b>${d}</b>${HEART}</span></button>`}).join('')}</div>
+  <p class="foot">Kerran viikossa voit vaihtaa luukun tehtävän jokeriin, jos tehtävä ei sovi sille päivälle. Viikot ovat 1.–6., 7.–13., 14.–20. ja 21.–24.12. Yhteisiä luukkuja ei voi vaihtaa.</p>`;
+  app.querySelector('.who').textContent=S.label;
+  document.getElementById('out').onclick=()=>{ls.del('jk26-pin');S=null;lockView()};
+  app.querySelectorAll('.door').forEach(b=>b.onclick=()=>openDoor(+b.dataset.d,b));
+}
+
+let dlg;
+async function openDoor(d,btn){
+  if(!isOpen(d)){btn.animate?.([{transform:'rotate(0)'},{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:320});return}
+  btn.classList.add('open');
+  const s=st(),w=week(d);
+  let item=await dec(S.key,S.p.d[d-1]),joker=false;
+  if(s.jok[w]===d){item={t:(await dec(S.key,S.p.j[w])).t,y:false};joker=true}
+  const wd=WD[new Date(2026,11,d).getDay()];
+  const canJ=!item.y&&!joker&&s.jok[w]==null&&!s.done.includes(d);
+  if(!dlg){dlg=document.createElement('dialog');document.body.appendChild(dlg);dlg.addEventListener('close',calView)}
+  dlg.innerHTML=`<div class="m">${SEAL}<p class="d">${d}. joulukuuta</p><p class="dw">${wd}</p><div class="tags">${item.y?'<span class="tag">Yhteinen luukku</span>':''}${joker?'<span class="tag">Viikon jokeri</span>':''}</div><p class="t"></p><p class="sign">♥</p><div class="acts"><button class="ok ${s.done.includes(d)?'on':''}" id="ok">${s.done.includes(d)?'Tehty ✓':'Merkitse tehdyksi'}</button>${canJ?'<button class="jk" id="jk">Vaihda jokeriin</button>':''}<button class="close" id="cl">Sulje</button></div></div>`;
+  dlg.querySelector('.t').textContent=item.t;
+  dlg.querySelector('#cl').onclick=()=>dlg.close();
+  dlg.querySelector('#ok').onclick=e=>{const v=st();const i=v.done.indexOf(d);i<0?v.done.push(d):v.done.splice(i,1);save(v);const on=i<0;e.target.classList.toggle('on',on);e.target.textContent=on?'Tehty ✓':'Merkitse tehdyksi';const j=dlg.querySelector('#jk');if(j)j.hidden=on};
+  const jb=dlg.querySelector('#jk');
+  if(jb)jb.onclick=async()=>{if(!jb.classList.contains('warn')){jb.classList.add('warn');jb.textContent='Varmasti? Viikon ainoa jokeri';return}
+    const v=st();v.jok[w]=d;save(v);dlg.close();setTimeout(()=>{const b=app.querySelector(`[data-d="${d}"]`);openDoor(d,b)},50)};
+  if(!dlg.open)dlg.showModal();
+}
+
+/* berries along the wreath */
+{const p=document.getElementById('wr'),g=document.getElementById('berries'),L=p.getTotalLength();let h='';
+ for(let i=0;i<34;i++){const pt=p.getPointAtLength(L*i/34+7),o=(i%3)-1;h+=`<circle cx="${(pt.x+o*7).toFixed(1)}" cy="${(pt.y+((i%2)?6:-6)).toFixed(1)}" r="${i%4?4:5.5}" fill="${i%5?'#b81d3d':'#e8b85c'}"/><circle cx="${(pt.x+o*7-1.3).toFixed(1)}" cy="${(pt.y+((i%2)?6:-6)-1.3).toFixed(1)}" r="1.3" fill="#fff9"/>`}
+ g.innerHTML=h}
+/* snow */
+{const sv=document.getElementById('snow');let h='';for(let i=0;i<60;i++){const x=(i*137.5)%100,r=(1+(i*7)%10/5).toFixed(1),dur=(10+(i*13)%14),del=-((i*29)%24);h+=`<circle cx="${x}%" cy="-10" r="${r}" opacity="${(.25+((i*3)%10)/20).toFixed(2)}" style="animation-duration:${dur}s;animation-delay:${del}s"/>`}sv.innerHTML=h}
+
+(async()=>{const pin=ls.get('jk26-pin',null);if(pin){const r=await unlock(pin);if(r){S=r;calView();return}}lockView()})();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
